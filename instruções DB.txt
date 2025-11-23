@@ -1,0 +1,11 @@
+-- Remove o usuário se existir
+DROP USER IF EXISTS 'projeto_user'@'localhost';
+
+-- Cria o usuário novamente
+CREATE USER 'projeto_user'@'localhost' IDENTIFIED BY 'projeto_pass';
+
+-- Concede TODOS os privilégios no banco projeto_db
+GRANT ALL PRIVILEGES ON projeto_db.* TO 'projeto_user'@'localhost';
+
+-- Aplica as mudanças
+FLUSH PRIVILEGES;
